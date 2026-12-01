@@ -69,7 +69,7 @@
                 AmorSaúde Palmares <span class="text-teal-600 dark:text-teal-400">• Odonto</span>
               </h1>
               <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">
-                Ref: <strong id="display-ref-date" class="text-slate-900 dark:text-white">30/11/2026</strong>
+                Ref: <strong id="display-ref-date" class="text-slate-900 dark:text-white">01/12/2026</strong>
               </span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -99,16 +99,16 @@
           <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
             <span class="font-semibold text-slate-800 dark:text-slate-100">Ritmo do Mês:</span>
             <span class="tabular-nums">
-              <strong id="display-days-passed">18</strong> de <strong id="display-days-total">19</strong> dias úteis (<strong id="display-time-pace" class="text-sky-600 dark:text-sky-400">94,7%</strong>)
+              <strong id="display-days-passed">1</strong> de <strong id="display-days-total">23</strong> dias úteis (<strong id="display-time-pace" class="text-sky-600 dark:text-sky-400">4,3%</strong>)
             </span>
           </div>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/30 tabular-nums">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span id="display-days-left">1</span> DIA ÚTIL RESTANTE
+            <span id="display-days-left">22</span> DIAS ÚTEIS RESTANTES
           </span>
         </div>
         <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-          <div id="time-progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-teal-500 rounded-full" style="width: 94.74%"></div>
+          <div id="time-progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-teal-500 rounded-full" style="width: 4.35%"></div>
         </div>
       </div>
     </header>
@@ -120,7 +120,7 @@
           1. Resultados Principais da Clínica
         </h2>
         <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500">
-          Missão diária calculada para <span id="sub-days-left">1</span> dia útil restante
+          Missão diária calculada para <span id="sub-days-left">22</span> dias úteis restantes
         </span>
       </div>
 
@@ -154,12 +154,12 @@
 
   <script>
     // =========================================================================
-    // DADOS DA PLANILHA INDICADORES ODONTO PALMARES (REFERÊNCIA: 30/11/2026)
+    // DADOS DA PLANILHA INDICADORES ODONTO PALMARES (REFERÊNCIA: 01/12/2026)
     // =========================================================================
     const INITIAL_DATA = {
-      refDate: "30/11/2026",
-      daysTotal: 19,
-      daysPassed: 18,
+      refDate: "01/12/2026",
+      daysTotal: 23,
+      daysPassed: 1,
       pillars: [
         {
           id: "caixa",
@@ -168,9 +168,9 @@
           isCurrency: true,
           unit: "",
           meta: 58500.00,
-          realizado: 41463.72,
-          metaDiaria: 17036.28,
-          projecao: 43767.26,
+          realizado: 46469.40,
+          metaDiaria: 546.85,
+          projecao: 46469.40,
           customStatus: "Atenção / Acelerar",
           decimals: 2
         },
@@ -181,10 +181,10 @@
           isCurrency: true,
           unit: "",
           meta: 90000.00,
-          realizado: 37447.92,
-          metaDiaria: 52552.08,
-          projecao: 39528.36,
-          customStatus: "Foco Total",
+          realizado: 47108.73,
+          metaDiaria: 1949.60,
+          projecao: 47108.73,
+          customStatus: "Atenção / Acelerar",
           decimals: 2
         },
         {
@@ -194,16 +194,16 @@
           isCurrency: false,
           unit: "pacientes",
           meta: 110,
-          realizado: 61,
-          metaDiaria: 49.00,
-          projecao: 64,
+          realizado: 67,
+          metaDiaria: 1.95,
+          projecao: 67,
           decimals: 0,
           extraFooter: {
             label: "Captação / Cadeira",
-            realizado: 15.25,
+            realizado: 16.75,
             meta: 28,
-            metaDiaria: 12.25,
-            projecao: 16
+            metaDiaria: 0.51,
+            projecao: 17
           }
         }
       ],
@@ -213,9 +213,9 @@
           title: "Plano Odontológico",
           isCurrency: false,
           meta: 40,
-          realizado: 23,
-          metaDiaria: 17.00,
-          projecao: 24,
+          realizado: 27,
+          metaDiaria: 0.59,
+          projecao: 27,
           pctDecimals: 0
         },
         {
@@ -223,9 +223,9 @@
           title: "Venda de Orto",
           isCurrency: false,
           meta: 25,
-          realizado: 12,
-          metaDiaria: 13.00,
-          projecao: 13,
+          realizado: 15,
+          metaDiaria: 0.45,
+          projecao: 15,
           pctDecimals: 0
         },
         {
@@ -234,7 +234,7 @@
           isCurrency: false,
           meta: 8,
           realizado: 5,
-          metaDiaria: 3.00,
+          metaDiaria: 0.14,
           projecao: 5,
           pctDecimals: 1
         },
@@ -243,9 +243,9 @@
           title: "Clareamento",
           isCurrency: false,
           meta: 10,
-          realizado: 3,
-          metaDiaria: 7.00,
-          projecao: 3,
+          realizado: 4,
+          metaDiaria: 0.27,
+          projecao: 4,
           pctDecimals: 0
         },
         {
@@ -254,8 +254,8 @@
           isCurrency: true,
           meta: 5800.00,
           realizado: 1400.00,
-          metaDiaria: 4400.00,
-          projecao: 1477.78,
+          metaDiaria: 200.00,
+          projecao: 1400.00,
           pctDecimals: 0
         },
         {
@@ -264,13 +264,13 @@
           isCurrency: true,
           meta: 5000.00,
           realizado: 0.00,
-          metaDiaria: 5000.00,
+          metaDiaria: 227.27,
           projecao: 0.00,
           pctDecimals: 0
         }
       ],
       agenda: {
-        realizado: 67.65,
+        realizado: 69.47,
         meta: 45.00
       }
     };

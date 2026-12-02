@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AmorSaúde Palmares — Fechamento Odonto (Nov/2026)</title>
+  <title>AmorSaúde Palmares — Painel Diário Odonto</title>
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,10 +52,10 @@
   <!-- Container Principal -->
   <div id="dashboard-container" class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-5">
 
-    <!-- CABEÇALHO DO FECHAMENTO -->
+    <!-- CABEÇALHO & RITMO DO MÊS -->
     <header class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-
+        
         <!-- Título da Clínica -->
         <div class="flex items-center gap-3.5">
           <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-500 to-sky-600 flex items-center justify-center text-white shadow-sm shrink-0">
@@ -69,11 +69,11 @@
                 AmorSaúde Palmares <span class="text-teal-600 dark:text-teal-400">• Odonto</span>
               </h1>
               <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">
-                Fechamento: <strong id="display-ref-date" class="text-slate-900 dark:text-white">Novembro / 2026</strong>
+                Ref: <strong id="display-ref-date" class="text-slate-900 dark:text-white">02/12/2026</strong>
               </span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Resultado Consolidado de Metas e Entregas da Equipe
+              Painel Diário de Metas e Resultados da Equipe
             </p>
           </div>
         </div>
@@ -93,15 +93,23 @@
         </div>
       </div>
 
-      <!-- Faixa de Status do Fechamento -->
-      <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-        <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-          <span class="font-semibold text-slate-800 dark:text-slate-100">Consolidado Mensal:</span>
-          <span>Números oficiais fechados referentes a Novembro de 2026</span>
+      <!-- Barra de Ritmo do Mês -->
+      <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            <span class="font-semibold text-slate-800 dark:text-slate-100">Ritmo do Mês:</span>
+            <span class="tabular-nums">
+              <strong id="display-days-passed">1</strong> de <strong id="display-days-total">22</strong> dias úteis (<strong id="display-time-pace" class="text-sky-600 dark:text-sky-400">4,5%</strong>)
+            </span>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/30 tabular-nums">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="display-days-left">21</span> DIAS ÚTEIS RESTANTES
+          </span>
         </div>
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">
-          RESULTADO FECHADO
-        </span>
+        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="time-progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-teal-500 rounded-full" style="width: 4.55%"></div>
+        </div>
       </div>
     </header>
 
@@ -112,7 +120,7 @@
           1. Resultados Principais da Clínica
         </h2>
         <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500">
-          Realizado vs. meta mensal
+          Missão diária calculada para os próximos <span id="sub-days-left">21</span> dias úteis
         </span>
       </div>
 
@@ -128,7 +136,7 @@
           2. Especialidades & Produtos
         </h2>
         <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500">
-          Entregas acumuladas no mês
+          Foco diário por procedimento
         </span>
       </div>
 
@@ -146,10 +154,12 @@
 
   <script>
     // =========================================================================
-    // DADOS FECHADOS — FECHAMENTO NOVEMBRO / 2026 (AMORSAÚDE PALMARES)
+    // DADOS DA PLANILHA INDICADORES ODONTO PALMARES (REFERÊNCIA: 02/12/2026)
     // =========================================================================
-    const CLOSING_DATA = {
-      refDate: "Novembro / 2026",
+    const INITIAL_DATA = {
+      refDate: "02/12/2026",
+      daysTotal: 22,
+      daysPassed: 1,
       pillars: [
         {
           id: "caixa",
@@ -157,8 +167,11 @@
           subtitle: "Financeiro",
           isCurrency: true,
           unit: "",
-          meta: 58500.00,
-          realizado: 46469.40,
+          meta: 50000.00,
+          realizado: 1903.26,
+          metaDiaria: 2290.32,
+          projecao: 41871.72,
+          customStatus: "Atenção / Acelerar",
           decimals: 2
         },
         {
@@ -167,8 +180,11 @@
           subtitle: "Vendas Fechadas",
           isCurrency: true,
           unit: "",
-          meta: 90000.00,
-          realizado: 47108.73,
+          meta: 60000.00,
+          realizado: 2943.71,
+          metaDiaria: 2716.97,
+          projecao: 64761.62,
+          customStatus: "No Ritmo",
           decimals: 2
         },
         {
@@ -177,13 +193,17 @@
           subtitle: "Novos Pacientes",
           isCurrency: false,
           unit: "pacientes",
-          meta: 110,
-          realizado: 67,
+          meta: 90,
+          realizado: 7,
+          metaDiaria: 3.95,
+          projecao: 154,
           decimals: 0,
           extraFooter: {
             label: "Captação / Cadeira",
-            realizado: 16.75,
-            meta: 28
+            realizado: 1.75,
+            meta: 22.5,
+            metaDiaria: 0.99,
+            projecao: 38.5
           }
         }
       ],
@@ -192,16 +212,20 @@
           id: "plano",
           title: "Plano Odontológico",
           isCurrency: false,
-          meta: 40,
-          realizado: 27,
+          meta: 30,
+          realizado: 1,
+          metaDiaria: 1.38,
+          projecao: 22,
           pctDecimals: 0
         },
         {
           id: "orto",
           title: "Venda de Orto",
           isCurrency: false,
-          meta: 25,
-          realizado: 15,
+          meta: 20,
+          realizado: 0,
+          metaDiaria: 0.95,
+          projecao: 0,
           pctDecimals: 0
         },
         {
@@ -209,7 +233,9 @@
           title: "Siso",
           isCurrency: false,
           meta: 8,
-          realizado: 5,
+          realizado: 0,
+          metaDiaria: 0.38,
+          projecao: 0,
           pctDecimals: 1
         },
         {
@@ -217,31 +243,39 @@
           title: "Clareamento",
           isCurrency: false,
           meta: 10,
-          realizado: 4,
+          realizado: 1,
+          metaDiaria: 0.43,
+          projecao: 22,
           pctDecimals: 0
         },
         {
           id: "protese",
           title: "Prótese",
           isCurrency: true,
-          meta: 5800.00,
-          realizado: 1400.00,
+          meta: 3000.00,
+          realizado: 0.00,
+          metaDiaria: 142.86,
+          projecao: 0.00,
           pctDecimals: 0
         },
         {
           id: "implante",
           title: "Implante",
           isCurrency: true,
-          meta: 5000.00,
+          meta: 3500.00,
           realizado: 0.00,
+          metaDiaria: 166.67,
+          projecao: 0.00,
           pctDecimals: 0
         }
       ],
       agenda: {
-        realizado: 69.47,
+        realizado: 47.12,
         meta: 45.00
       }
     };
+
+    const state = JSON.parse(JSON.stringify(INITIAL_DATA));
 
     function formatBRL(val) {
       return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -261,25 +295,25 @@
       }) + '%';
     }
 
-    function getClosingStyle(pct) {
-      if (pct >= 75) {
+    function getSemanticStyle(projPct, customLabel = null) {
+      if (projPct >= 85) {
         return {
-          label: "Fechamento Forte",
+          label: customLabel || "No Ritmo",
           badge: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30",
           bar: "bg-emerald-500",
           accentBorder: "border-t-emerald-500"
         };
       }
-      if (pct >= 50) {
+      if (projPct >= 60) {
         return {
-          label: "Parcial Consistente",
+          label: customLabel || "Atenção",
           badge: "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30",
           bar: "bg-amber-500",
           accentBorder: "border-t-amber-500"
         };
       }
       return {
-        label: "Abaixo da Meta",
+        label: customLabel || "Foco Total",
         badge: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30",
         bar: "bg-rose-500",
         accentBorder: "border-t-rose-500"
@@ -287,11 +321,22 @@
     }
 
     function renderDashboard() {
+      const daysLeft = Math.max(0, state.daysTotal - state.daysPassed);
+      const timePacePct = (state.daysPassed / state.daysTotal) * 100;
+
+      document.getElementById('display-ref-date').textContent = state.refDate;
+      document.getElementById('display-days-passed').textContent = state.daysPassed;
+      document.getElementById('display-days-total').textContent = state.daysTotal;
+      document.getElementById('display-time-pace').textContent = formatPct(timePacePct, 1);
+      document.getElementById('display-days-left').textContent = daysLeft;
+      document.getElementById('sub-days-left').textContent = daysLeft;
+      document.getElementById('time-progress-bar').style.width = `${Math.min(100, timePacePct)}%`;
+
       const pillarsGrid = document.getElementById('pillars-grid');
-      pillarsGrid.innerHTML = CLOSING_DATA.pillars.map(p => {
+      pillarsGrid.innerHTML = state.pillars.map(p => {
         const pct = (p.realizado / p.meta) * 100;
-        const falta = Math.max(0, p.meta - p.realizado);
-        const style = getClosingStyle(pct);
+        const projPct = (p.projecao / p.meta) * 100;
+        const style = getSemanticStyle(projPct, p.customStatus);
 
         const realStr = p.isCurrency
           ? formatBRL(p.realizado)
@@ -299,16 +344,24 @@
 
         const metaStr = p.isCurrency
           ? formatBRL(p.meta)
-          : `${formatNum(p.meta, 0)} ${p.unit}`;
+          : `${formatNum(p.meta, p.id === 'captacao' ? 0 : 1)} ${p.unit}`;
 
-        const faltaStr = p.isCurrency
-          ? formatBRL(falta)
-          : `${formatNum(falta, 0)} ${p.unit}`;
+        const projStr = p.isCurrency
+          ? formatBRL(p.projecao)
+          : `${formatNum(p.projecao, 0)} ${p.unit}`;
+
+        const diariaMain = p.isCurrency
+          ? `${formatBRL(p.metaDiaria)} / dia`
+          : `${formatNum(p.metaDiaria, 2)} / dia`;
+
+        const diariaApprox = !p.isCurrency
+          ? ` <span class="text-xs font-semibold opacity-80">(≈ ${Math.round(p.metaDiaria)}/dia)</span>`
+          : '';
 
         const extraFooterHtml = p.extraFooter ? `
           <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-            <span>${p.extraFooter.label}: <strong class="text-slate-700 dark:text-slate-200">${formatNum(p.extraFooter.realizado, 2)}</strong> / ${p.extraFooter.meta}</span>
-            <span>Atingido: <strong class="text-slate-700 dark:text-slate-200">${formatPct((p.extraFooter.realizado / p.extraFooter.meta) * 100, 1)}</strong></span>
+            <span>${p.extraFooter.label}: <strong class="text-slate-700 dark:text-slate-200">${formatNum(p.extraFooter.realizado, 2)}</strong> / ${formatNum(p.extraFooter.meta, 1)}</span>
+            <span>Missão: <strong class="text-sky-600 dark:text-sky-400">${formatNum(p.extraFooter.metaDiaria, 2)}/dia</strong> • Proj: <strong class="text-slate-700 dark:text-slate-200">${formatNum(p.extraFooter.projecao, 1)}</strong></span>
           </div>
         ` : '';
 
@@ -341,10 +394,17 @@
             </div>
 
             <div>
-              <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 px-3.5 py-2.5 flex items-center justify-between tabular-nums">
-                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Diferença p/ Meta:</span>
-                <span class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
-                  ${faltaStr}
+              <div class="rounded-xl bg-sky-50/80 dark:bg-sky-950/40 border border-sky-200/70 dark:border-sky-800/50 px-3.5 py-2.5 flex items-center justify-between">
+                <span class="text-xs font-bold text-sky-900 dark:text-sky-300">Missão Diária:</span>
+                <span class="text-sm sm:text-base font-extrabold text-sky-700 dark:text-sky-300 tabular-nums">
+                  ${diariaMain}${diariaApprox}
+                </span>
+              </div>
+
+              <div class="mt-2.5 flex items-center justify-between text-xs px-1 tabular-nums">
+                <span class="text-slate-500 dark:text-slate-400">Projeção fechamento:</span>
+                <span class="font-bold text-slate-800 dark:text-slate-200">
+                  ${projStr} <span class="text-slate-500 dark:text-slate-400 font-semibold">(${formatPct(projPct, 1)})</span>
                 </span>
               </div>
 
@@ -355,14 +415,15 @@
       }).join('');
 
       const specGrid = document.getElementById('specialties-grid');
-      specGrid.innerHTML = CLOSING_DATA.specialties.map(s => {
+      specGrid.innerHTML = state.specialties.map(s => {
         const pct = (s.realizado / s.meta) * 100;
-        const falta = Math.max(0, s.meta - s.realizado);
-        const style = getClosingStyle(pct);
+        const projPct = (s.projecao / s.meta) * 100;
+        const style = getSemanticStyle(projPct);
 
         const realStr = s.isCurrency ? formatBRL(s.realizado) : formatNum(s.realizado, 0);
         const metaStr = s.isCurrency ? formatBRL(s.meta) : formatNum(s.meta, 0);
-        const faltaStr = s.isCurrency ? formatBRL(falta) : formatNum(falta, 0);
+        const diariaStr = s.isCurrency ? `${formatBRL(s.metaDiaria)}/dia` : `${formatNum(s.metaDiaria, 2)}/dia`;
+        const projStr = s.isCurrency ? formatBRL(s.projecao) : formatNum(s.projecao, 0);
 
         return `
           <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs flex flex-col justify-between">
@@ -384,15 +445,19 @@
               </div>
             </div>
 
-            <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs tabular-nums text-slate-500 dark:text-slate-400">
-              <span>Faltou p/ meta: <strong class="text-slate-800 dark:text-slate-200">${faltaStr}</strong></span>
-              <span class="font-semibold">${formatPct(pct, s.pctDecimals)}</span>
+            <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs tabular-nums">
+              <div class="bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 px-2.5 py-1 rounded-lg font-extrabold">
+                Meta: ${diariaStr}
+              </div>
+              <div class="text-slate-500 dark:text-slate-400">
+                Proj: <strong class="text-slate-800 dark:text-slate-200">${projStr}</strong>
+              </div>
             </div>
           </div>
         `;
       }).join('');
 
-      const ag = CLOSING_DATA.agenda;
+      const ag = state.agenda;
       const agRatio = (ag.realizado / ag.meta) * 100;
       const diffPoints = Math.max(0, ag.meta - ag.realizado);
       const isAgendaMet = ag.realizado >= ag.meta;
@@ -407,12 +472,12 @@
               <div class="flex items-center gap-2">
                 <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Ranking Agenda (Eficiência)</h2>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${isAgendaMet ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300' : 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30'}">
-                  ${isAgendaMet ? 'Meta Batida' : `Faltaram ${formatNum(diffPoints, 2)} p.p.`}
+                  ${isAgendaMet ? 'Meta Batida' : `Faltam ${formatNum(diffPoints, 2)} p.p.`}
                 </span>
               </div>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
-                Fechamento: <strong class="text-slate-900 dark:text-white">${formatPct(ag.realizado, 2)}</strong> vs. Meta de <strong class="text-slate-700 dark:text-slate-300">${formatPct(ag.meta, 2)}</strong>
-                ${isAgendaMet ? ` (+${formatNum(ag.realizado - ag.meta, 2)} p.p. acima da meta)` : ` (Faltaram ${formatNum(diffPoints, 2)} p.p.)`}
+                Atual: <strong class="text-slate-900 dark:text-white">${formatPct(ag.realizado, 2)}</strong> vs. Meta de <strong class="text-slate-700 dark:text-slate-300">${formatPct(ag.meta, 2)}</strong>
+                ${!isAgendaMet ? `(Faltam ${formatNum(diffPoints, 2)} pontos percentuais para bater a meta)` : '(Meta atingida com sucesso!)'}
               </p>
             </div>
           </div>

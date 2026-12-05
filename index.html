@@ -55,7 +55,7 @@
     <!-- CABEÇALHO & RITMO DO MÊS -->
     <header class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        
+
         <!-- Título da Clínica -->
         <div class="flex items-center gap-3.5">
           <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-500 to-sky-600 flex items-center justify-center text-white shadow-sm shrink-0">
@@ -69,7 +69,7 @@
                 AmorSaúde Palmares <span class="text-teal-600 dark:text-teal-400">• Odonto</span>
               </h1>
               <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">
-                Ref: <strong id="display-ref-date" class="text-slate-900 dark:text-white">02/12/2026</strong>
+                Ref: <strong id="display-ref-date" class="text-slate-900 dark:text-white">05/12/2026</strong>
               </span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -99,16 +99,16 @@
           <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
             <span class="font-semibold text-slate-800 dark:text-slate-100">Ritmo do Mês:</span>
             <span class="tabular-nums">
-              <strong id="display-days-passed">1</strong> de <strong id="display-days-total">22</strong> dias úteis (<strong id="display-time-pace" class="text-sky-600 dark:text-sky-400">4,5%</strong>)
+              <strong id="display-days-passed">4</strong> de <strong id="display-days-total">22</strong> dias úteis (<strong id="display-time-pace" class="text-sky-600 dark:text-sky-400">18,2%</strong>)
             </span>
           </div>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/30 tabular-nums">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span id="display-days-left">21</span> DIAS ÚTEIS RESTANTES
+            <span id="display-days-left">18</span> DIAS ÚTEIS RESTANTES
           </span>
         </div>
         <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-          <div id="time-progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-teal-500 rounded-full" style="width: 4.55%"></div>
+          <div id="time-progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-teal-500 rounded-full" style="width: 18.18%"></div>
         </div>
       </div>
     </header>
@@ -120,7 +120,7 @@
           1. Resultados Principais da Clínica
         </h2>
         <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500">
-          Missão diária calculada para os próximos <span id="sub-days-left">21</span> dias úteis
+          Missão diária calculada para os próximos <span id="sub-days-left">18</span> dias úteis
         </span>
       </div>
 
@@ -154,12 +154,12 @@
 
   <script>
     // =========================================================================
-    // DADOS DA PLANILHA INDICADORES ODONTO PALMARES (REFERÊNCIA: 02/12/2026)
+    // DADOS DA PLANILHA INDICADORES ODONTO PALMARES (REFERÊNCIA: 05/12/2026)
     // =========================================================================
     const INITIAL_DATA = {
-      refDate: "02/12/2026",
+      refDate: "05/12/2026",
       daysTotal: 22,
-      daysPassed: 1,
+      daysPassed: 4,
       pillars: [
         {
           id: "caixa",
@@ -168,9 +168,9 @@
           isCurrency: true,
           unit: "",
           meta: 50000.00,
-          realizado: 1903.26,
-          metaDiaria: 2290.32,
-          projecao: 41871.72,
+          realizado: 8247.55,
+          metaDiaria: 2319.58,
+          projecao: 45361.53,
           customStatus: "Atenção / Acelerar",
           decimals: 2
         },
@@ -181,9 +181,9 @@
           isCurrency: true,
           unit: "",
           meta: 60000.00,
-          realizado: 2943.71,
-          metaDiaria: 2716.97,
-          projecao: 64761.62,
+          realizado: 12203.89,
+          metaDiaria: 2655.34,
+          projecao: 67121.40,
           customStatus: "No Ritmo",
           decimals: 2
         },
@@ -194,16 +194,16 @@
           isCurrency: false,
           unit: "pacientes",
           meta: 90,
-          realizado: 7,
-          metaDiaria: 3.95,
-          projecao: 154,
+          realizado: 20,
+          metaDiaria: 3.89,
+          projecao: 110,
           decimals: 0,
           extraFooter: {
             label: "Captação / Cadeira",
-            realizado: 1.75,
+            realizado: 5.00,
             meta: 22.5,
-            metaDiaria: 0.99,
-            projecao: 38.5
+            metaDiaria: 0.97,
+            projecao: 28.0
           }
         }
       ],
@@ -213,9 +213,9 @@
           title: "Plano Odontológico",
           isCurrency: false,
           meta: 30,
-          realizado: 1,
-          metaDiaria: 1.38,
-          projecao: 22,
+          realizado: 2,
+          metaDiaria: 1.56,
+          projecao: 11,
           pctDecimals: 0
         },
         {
@@ -223,9 +223,9 @@
           title: "Venda de Orto",
           isCurrency: false,
           meta: 20,
-          realizado: 0,
-          metaDiaria: 0.95,
-          projecao: 0,
+          realizado: 6,
+          metaDiaria: 1.11,
+          projecao: 6,
           pctDecimals: 0
         },
         {
@@ -234,8 +234,8 @@
           isCurrency: false,
           meta: 8,
           realizado: 0,
-          metaDiaria: 0.38,
-          projecao: 0,
+          metaDiaria: 0.00,
+          projecao: 10.55,
           pctDecimals: 1
         },
         {
@@ -243,9 +243,9 @@
           title: "Clareamento",
           isCurrency: false,
           meta: 10,
-          realizado: 1,
-          metaDiaria: 0.43,
-          projecao: 22,
+          realizado: 2,
+          metaDiaria: 0.44,
+          projecao: 11,
           pctDecimals: 0
         },
         {
@@ -253,9 +253,9 @@
           title: "Prótese",
           isCurrency: true,
           meta: 3000.00,
-          realizado: 0.00,
-          metaDiaria: 142.86,
-          projecao: 0.00,
+          realizado: 367.20,
+          metaDiaria: 146.27,
+          projecao: 2019.60,
           pctDecimals: 0
         },
         {
@@ -263,14 +263,14 @@
           title: "Implante",
           isCurrency: true,
           meta: 3500.00,
-          realizado: 0.00,
-          metaDiaria: 166.67,
-          projecao: 0.00,
+          realizado: 3099.86,
+          metaDiaria: 22.23,
+          projecao: 17049.23,
           pctDecimals: 0
         }
       ],
       agenda: {
-        realizado: 47.12,
+        realizado: 35.62,
         meta: 45.00
       }
     };
